@@ -287,9 +287,11 @@ const Products = () => {
 
   // }, [])
 
-  const canManageStock =
-    process.env.REACT_APP_WORKSHOP_NAME ===
-    localStorage.getItem('workshopName');
+ const workshopName = localStorage.getItem('workshopName');
+
+const canManageStock =
+  process.env.REACT_APP_WORKSHOP_NAME?.trim().toLowerCase() ===
+  workshopName?.trim().toLowerCase();
 
   return (
     <div>
