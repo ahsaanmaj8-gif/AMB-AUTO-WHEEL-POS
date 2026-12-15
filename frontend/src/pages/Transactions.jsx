@@ -28,7 +28,7 @@ const Transactions = () => {
     // ============ FETCH TRANSACTIONS ============
     const fetchTransactions = async () => {
         try {
-            const response = await axios.get('https://amb-auto-wheel-pos.onrender.com/api/transactions');
+            const response = await axios.get(' http://localhost:5000/api/transactions');
             const sortedTransactions = response.data.transactions.sort((a, b) =>
                 new Date(a.createdAt) - new Date(b.createdAt)
             );
@@ -44,7 +44,7 @@ const Transactions = () => {
     const deleteSingleTransaction = async (id) => {
         if (!window.confirm('Delete this transaction? This cannot be undone!')) return;
         try {
-            await axios.delete(`https://amb-auto-wheel-pos.onrender.com/api/transactions/${id}`);
+            await axios.delete(` http://localhost:5000/api/transactions/${id}`);
             toast.success('Transaction deleted successfully');
             fetchTransactions();
         } catch (error) {
@@ -66,7 +66,7 @@ const Transactions = () => {
         try {
             await Promise.all(
                 selectedTransactions.map(id =>
-                    axios.delete(`https://amb-auto-wheel-pos.onrender.com/api/transactions/${id}`)
+                    axios.delete(` http://localhost:5000/api/transactions/${id}`)
                 )
             );
             toast.success(`${selectedTransactions.length} transactions deleted successfully`);
@@ -83,7 +83,7 @@ const Transactions = () => {
         if (!window.confirm('⚠️ Delete ALL transactions? This cannot be undone!')) return;
 
         try {
-            await axios.delete('https://amb-auto-wheel-pos.onrender.com/api/transactions/all');
+            await axios.delete(' http://localhost:5000/api/transactions/all');
             toast.success('All transactions deleted successfully');
             fetchTransactions();
         } catch (error) {
@@ -107,7 +107,7 @@ const Transactions = () => {
 
         try {
             const response = await axios.delete(
-                `https://amb-auto-wheel-pos.onrender.com/api/transactions/month/${year}/${month}`
+                ` http://localhost:5000/api/transactions/month/${year}/${month}`
             );
             toast.success(`${response.data.deletedCount} transactions deleted for ${monthNames[parseInt(month) - 1]} ${year}`);
             fetchTransactions();

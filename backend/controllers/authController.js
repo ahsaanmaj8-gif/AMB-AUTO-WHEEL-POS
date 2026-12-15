@@ -1,5 +1,5 @@
 const User = require("../models/userModel");
-const Workshop = require("../models/workshopModel"); // ✅ ADD THIS
+const Workshop = require("../models/workshopModel"); //  ADD THIS
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
@@ -211,7 +211,7 @@ const getCurrentUser = async (req, res) => {
 
 // ============ FORGOT PASSWORD ============
 const forgotPassword = async (req, res) => {
-    try {
+  try {
         const { email, answer, newPassword } = req.body;
 
         // Find user

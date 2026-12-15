@@ -341,7 +341,7 @@ const Services = () => {
             };
 
             await axios.put(
-                `https://amb-auto-wheel-pos.onrender.com/api/services/${editingService._id}`,
+                ` http://localhost:5000/api/services/${editingService._id}`,
                 dataToSend
             );
 
@@ -401,7 +401,7 @@ const Services = () => {
 
         try {
             const response = await axios.post(
-                `https://amb-auto-wheel-pos.onrender.com/api/services/${id}/pay-remaining`,
+                ` http://localhost:5000/api/services/${id}/pay-remaining`,
                 {
                     paidAmount: payAmount,
                     paymentMethod: currentPaymentMethod
@@ -417,7 +417,7 @@ const Services = () => {
 
     const fetchServices = async () => {
         try {
-            const response = await axios.get('https://amb-auto-wheel-pos.onrender.com/api/services');
+            const response = await axios.get(' http://localhost:5000/api/services');
             setServices(response.data.services || []);
             // console.log("set service is: ", response.data.services);
         } catch (error) {
@@ -429,7 +429,7 @@ const Services = () => {
 
     const fetchProducts = async () => {
         try {
-            const response = await axios.get('https://amb-auto-wheel-pos.onrender.com/api/products');
+            const response = await axios.get(' http://localhost:5000/api/products');
             setProducts(response.data.products || []);
         } catch (error) {
             console.error('Error fetching products:', error);
@@ -595,7 +595,7 @@ const Services = () => {
         };
 
         try {
-            const response = await axios.post('https://amb-auto-wheel-pos.onrender.com/api/services', dataToSend);
+            const response = await axios.post(' http://localhost:5000/api/services', dataToSend);
             toast.success('Service created successfully');
             fetchServices();
             setShowModal(false);
@@ -615,7 +615,7 @@ const Services = () => {
 
         try {
             const response = await axios.get(
-                `https://amb-auto-wheel-pos.onrender.com/api/services/customer/${phone}`
+                ` http://localhost:5000/api/services/customer/${phone}`
             );
 
             if (response.data.success && response.data.service) {
@@ -649,7 +649,7 @@ const Services = () => {
 
         try {
             const response = await axios.get(
-                `https://amb-auto-wheel-pos.onrender.com/api/services/vehicle/${vehicleNumber}`
+                ` http://localhost:5000/api/services/vehicle/${vehicleNumber}`
             );
 
             if (response.data.success && response.data.service) {
@@ -692,7 +692,7 @@ const Services = () => {
             const currentPaymentMethod = service.billing?.paymentMethod || 'cash';
             // console.log("paidAmount: ", paidAmount);
             const response = await axios.post(
-                `https://amb-auto-wheel-pos.onrender.com/api/services/${id}/generate-bill`,
+                ` http://localhost:5000/api/services/${id}/generate-bill`,
                 {
                     paidAmount: paidAmount,
                     paymentMethod: currentPaymentMethod // Can add dropdown later
@@ -712,7 +712,7 @@ const Services = () => {
     // ============ UPDATE SERVICE STATUS ============
     const updateStatus = async (id, newStatus) => {
         try {
-            const response = await axios.put(`https://amb-auto-wheel-pos.onrender.com/api/services/${id}`, {
+            const response = await axios.put(` http://localhost:5000/api/services/${id}`, {
                 status: newStatus
             });
 
@@ -829,7 +829,7 @@ const Services = () => {
         }
 
         try {
-            await axios.delete(`https://amb-auto-wheel-pos.onrender.com/api/services/${id}`);
+            await axios.delete(` http://localhost:5000/api/services/${id}`);
             toast.success('Service deleted successfully');
             fetchServices();
         } catch (error) {

@@ -37,7 +37,7 @@ export const AuthProvider = ({ children }) => {
     const loadUser = async () => {
       try {
         const savedUser = localStorage.getItem('user');
-        const response = await axios.get('https://amb-auto-wheel-pos.onrender.com/api/auth/me');
+        const response = await axios.get(' http://localhost:5000/api/auth/me');
         
         // ✅ Get workshop info from response
         const userData = response.data?.user;

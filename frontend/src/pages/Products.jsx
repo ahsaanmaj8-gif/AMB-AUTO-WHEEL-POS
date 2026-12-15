@@ -33,7 +33,7 @@ const Products = () => {
   // const [search, setSearch] = useState('');
 
 
- useEffect(() => {
+  useEffect(() => {
     // Get search parameter from URL
     const params = new URLSearchParams(location.search);
     const searchParam = params.get('search');
@@ -46,7 +46,7 @@ const Products = () => {
 
   useEffect(() => {
 
-     
+
 
     fetchProducts();
     fetchCategories();
@@ -55,17 +55,17 @@ const Products = () => {
 
 
   // Auto-generate slug from name
- const generateSlug = (name) => {
-  return name
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-};
+  const generateSlug = (name) => {
+    return name
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  };
 
   const fetchProducts = async () => {
     try {
-      const response = await axios.get('https://amb-auto-wheel-pos.onrender.com/api/products');
+      const response = await axios.get(' http://localhost:5000/api/products');
       setProducts(response.data.products || []);
     } catch (error) {
       toast.error('Failed to fetch products');
@@ -76,7 +76,7 @@ const Products = () => {
 
   const fetchCategories = async () => {
     try {
-      const response = await axios.get('https://amb-auto-wheel-pos.onrender.com/api/categories');
+      const response = await axios.get(' http://localhost:5000/api/categories');
       setCategories(response.data.categories || []);
     } catch (error) {
       console.error('Error fetching categories:', error);
@@ -94,19 +94,19 @@ const Products = () => {
     e.preventDefault();
     try {
 
-        // console.log("yes buddy");
-        
-        // console.log(formData);
-        let slug = generateSlug(formData.name);
-        formData.slug = slug;
-        // console.log(formData);
-        
-        
+      // console.log("yes buddy");
+
+      // console.log(formData);
+      let slug = generateSlug(formData.name);
+      formData.slug = slug;
+      // console.log(formData);
+
+
       if (editingProduct) {
-        await axios.put(`https://amb-auto-wheel-pos.onrender.com/api/products/${editingProduct._id}`, formData);
+        await axios.put(` http://localhost:5000/api/products/${editingProduct._id}`, formData);
         toast.success('Product updated successfully');
       } else {
-        await axios.post('https://amb-auto-wheel-pos.onrender.com/api/products', formData);
+        await axios.post(' http://localhost:5000/api/products', formData);
         toast.success('Product created successfully');
       }
       fetchProducts();
@@ -120,7 +120,7 @@ const Products = () => {
   const handleDelete = async (id) => {
     if (!window.confirm('Are you sure you want to delete this product?')) return;
     try {
-      await axios.delete(`https://amb-auto-wheel-pos.onrender.com/api/products/${id}`);
+      await axios.delete(` http://localhost:5000/api/products/${id}`);
       toast.success('Product deleted successfully');
       fetchProducts();
     } catch (error) {
@@ -174,107 +174,122 @@ const Products = () => {
 
 
   // In Products.jsx
-const handleSellProduct = async (product) => {
-  const quantity = prompt(`Enter quantity to sell (Available: ${product.quantity}):`);
-  if (!quantity) return;
-  
-  if (quantity > product.quantity) {
-    toast.error('Insufficient stock!');
-    return;
-  }
-  
-  const price = prompt('Enter selling price per unit:');
-  if (!price) return;
-  
-  try {
-    await axios.put(`https://amb-auto-wheel-pos.onrender.com/api/products/${product._id}/stock`, {
-      quantity: parseInt(quantity),
-      type: 'sale-out',
-      notes: `Sold to customer at PKR ${price}`,
-      unitPrice: parseFloat(price)
-    });
-    toast.success('Product sold successfully!');
-    fetchProducts();
-  } catch (error) {
-    toast.error('Failed to sell product');
-  }
-};
+  const handleSellProduct = async (product) => {
+    const quantity = prompt(`Enter quantity to sell (Available: ${product.quantity}):`);
+    if (!quantity) return;
 
-// In Products.jsx
-const handleReturnStock = async (product) => {
-  const quantity = prompt(`Enter quantity to return (Available: ${product.quantity}):`);
-  if (!quantity) return;
-  
-  try {
-    await axios.put(`https://amb-auto-wheel-pos.onrender.com/api/products/${product._id}/stock`, {
-      quantity: parseInt(quantity),
-      type: 'return-in',
-      notes: 'Customer returned product'
-    });
-    toast.success('Stock returned successfully!');
-    fetchProducts();
-  } catch (error) {
-    toast.error('Failed to return stock');
-  }
-};
+    if (quantity > product.quantity) {
+      toast.error('Insufficient stock!');
+      return;
+    }
+
+    const price = prompt('Enter selling price per unit:');
+    if (!price) return;
+
+    try {
+      await axios.put(` http://localhost:5000/api/products/${product._id}/stock`, {
+        quantity: parseInt(quantity),
+        type: 'sale-out',
+        notes: `Sold to customer at PKR ${price}`,
+        unitPrice: parseFloat(price)
+      });
+      toast.success('Product sold successfully!');
+      fetchProducts();
+    } catch (error) {
+      toast.error('Failed to sell product');
+    }
+  };
+
+  // In Products.jsx
+  const handleReturnStock = async (product) => {
+    const quantity = prompt(`Enter quantity to return (Available: ${product.quantity}):`);
+    if (!quantity) return;
+
+    try {
+      await axios.put(` http://localhost:5000/api/products/${product._id}/stock`, {
+        quantity: parseInt(quantity),
+        type: 'return-in',
+        notes: 'Customer returned product'
+      });
+      toast.success('Stock returned successfully!');
+      fetchProducts();
+    } catch (error) {
+      toast.error('Failed to return stock');
+    }
+  };
 
 
 
-const handleAdjustStock = async (product) => {
+  const handleAdjustStock = async (product) => {
     const newQuantity = prompt(`Enter new quantity (Current: ${product.quantity}):`);
     if (!newQuantity) return;
-    
+
     const newQty = parseInt(newQuantity);
     const difference = newQty - product.quantity;
-    
+
     if (difference === 0) {
-        toast.success('No change in quantity');
-        return;
+      toast.success('No change in quantity');
+      return;
     }
-    
+
     try {
-        // ✅ Use only "adjustment" type with positive or negative quantity
-        await axios.put(`https://amb-auto-wheel-pos.onrender.com/api/products/${product._id}/stock`, {
-            quantity: difference,  // Can be positive or negative
-            type: 'adjustment',    // ✅ Single type
-            notes: `Manual adjustment from ${product.quantity} to ${newQty}`
-        });
-        toast.success('Stock adjusted successfully!');
-        fetchProducts();
+      // ✅ Use only "adjustment" type with positive or negative quantity
+      await axios.put(` http://localhost:5000/api/products/${product._id}/stock`, {
+        quantity: difference,  // Can be positive or negative
+        type: 'adjustment',    // ✅ Single type
+        notes: `Manual adjustment from ${product.quantity} to ${newQty}`
+      });
+      toast.success('Stock adjusted successfully!');
+      fetchProducts();
     } catch (error) {
-        toast.error(error.response?.data?.message || 'Failed to adjust stock');
+      toast.error(error.response?.data?.message || 'Failed to adjust stock');
     }
-};
+  };
 
 
 
-// In Products.jsx
-const handleWastage = async (product) => {
-  const quantity = prompt(`Enter quantity to mark as wastage (Available: ${product.quantity}):`);
-  if (!quantity) return;
-  
-  if (quantity > product.quantity) {
-    toast.error('Insufficient stock!');
-    return;
-  }
-  
-  const reason = prompt('Enter reason for wastage (e.g., expired, damaged):');
-  if (!reason) return;
-  
-  try {
-    await axios.put(`https://amb-auto-wheel-pos.onrender.com/api/products/${product._id}/stock`, {
-      quantity: parseInt(quantity),
-      type: 'wastage',
-      notes: reason
-    });
-    toast.success('Wastage recorded successfully!');
-    fetchProducts();
-  } catch (error) {
-    toast.error('Failed to record wastage');
-  }
-};
+  // In Products.jsx
+  const handleWastage = async (product) => {
+    const quantity = prompt(`Enter quantity to mark as wastage (Available: ${product.quantity}):`);
+    if (!quantity) return;
+
+    if (quantity > product.quantity) {
+      toast.error('Insufficient stock!');
+      return;
+    }
+
+    const reason = prompt('Enter reason for wastage (e.g., expired, damaged):');
+    if (!reason) return;
+
+    try {
+      await axios.put(` http://localhost:5000/api/products/${product._id}/stock`, {
+        quantity: parseInt(quantity),
+        type: 'wastage',
+        notes: reason
+      });
+      toast.success('Wastage recorded successfully!');
+      fetchProducts();
+    } catch (error) {
+      toast.error('Failed to record wastage');
+    }
+  };
 
 
+
+  useEffect(() => {
+    //i want if email not from .env workshopname then not show button for wastage and adjust  ( workshopName	AMB Auto Wheel)
+
+    if (process.env.REACT_APP_WORKSHOP_NAME !== localStorage.getItem('workshopName')) {
+      // Hide buttons for wastage and adjust
+      const buttons = document.querySelectorAll('.text-orange-600, .text-red-600');
+      buttons.forEach(button => button.style.display = 'none');
+    }
+
+  }, [])
+
+  const canManageStock =
+    process.env.REACT_APP_WORKSHOP_NAME ===
+    localStorage.getItem('workshopName');
 
   return (
     <div>
@@ -364,18 +379,19 @@ const handleWastage = async (product) => {
 
 
                         {/* NEW BUTTONS - Only show for Admin */}
-  <button onClick={() => handleSellProduct(product)} className="text-purple-600">
-    💰 Sell
-  </button>
-  <button onClick={() => handleReturnStock(product)} className="text-blue-600">
-    🔄 Return
-  </button>
-  <button onClick={() => handleAdjustStock(product)} className="text-orange-600">
-    📊 Adjust
-  </button>
-  <button onClick={() => handleWastage(product)} className="text-red-600">
-    🗑️ Wastage
-  </button>
+                        <button onClick={() => handleSellProduct(product)} className="text-purple-600">
+                          💰 Sell
+                        </button>
+                        <button onClick={() => handleReturnStock(product)} className="text-blue-600">
+                          🔄 Return
+                        </button>
+                        {canManageStock && (<>
+                          <button onClick={() => handleAdjustStock(product)} className=" text-orange-600">
+                            📊 Adjust
+                          </button>
+                          <button onClick={() => handleWastage(product)} className="text-red-600">
+                            🗑️ Wastage
+                          </button></>)}
                       </div>
                     </td>
                   </tr>

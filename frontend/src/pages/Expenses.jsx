@@ -60,7 +60,7 @@ const Expenses = () => {
             params.endDate = endDate;
         }
 
-        const response = await axios.get('https://amb-auto-wheel-pos.onrender.com/api/expenses', { params });
+        const response = await axios.get(' http://localhost:5000/api/expenses', { params });
         setExpenses(response.data.expenses || []);
         setTotalExpenses(response.data.totalExpenses || 0);
     } catch (error) {
@@ -78,10 +78,10 @@ const Expenses = () => {
         e.preventDefault();
         try {
             if (editingExpense) {
-                await axios.put(`https://amb-auto-wheel-pos.onrender.com/api/expenses/${editingExpense._id}`, formData);
+                await axios.put(` http://localhost:5000/api/expenses/${editingExpense._id}`, formData);
                 toast.success('Expense updated successfully');
             } else {
-                await axios.post('https://amb-auto-wheel-pos.onrender.com/api/expenses', formData);
+                await axios.post(' http://localhost:5000/api/expenses', formData);
                 toast.success('Expense added successfully');
             }
             setShowModal(false);
@@ -95,7 +95,7 @@ const Expenses = () => {
     const handleDelete = async (id) => {
         if (!window.confirm('Delete this expense?')) return;
         try {
-            await axios.delete(`https://amb-auto-wheel-pos.onrender.com/api/expenses/${id}`);
+            await axios.delete(` http://localhost:5000/api/expenses/${id}`);
             toast.success('Expense deleted');
             fetchExpenses();
         } catch (error) {

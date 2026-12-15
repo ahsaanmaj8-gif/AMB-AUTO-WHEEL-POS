@@ -47,7 +47,7 @@ const Profile = () => {
 
     try {
       const response = await axios.put(
-        'https://amb-auto-wheel-pos.onrender.com/api/users/profile',
+        ' http://localhost:5000/api/users/profile',
         formData
       );
       
@@ -85,7 +85,7 @@ const Profile = () => {
 
     try {
       await axios.put(
-        'https://amb-auto-wheel-pos.onrender.com/api/users/password',
+        ' http://localhost:5000/api/users/password',
         {
           currentPassword: passwordData.currentPassword,
           newPassword: passwordData.newPassword
@@ -110,7 +110,7 @@ const Profile = () => {
   // ============ FETCH PROFILE DATA ============
 const fetchProfileData = async () => {
     try {
-        const response = await axios.get('https://amb-auto-wheel-pos.onrender.com/api/auth/me');
+        const response = await axios.get(' http://localhost:5000/api/auth/me');
         const userData = response.data.user;
         
         // console.log('Fetched profile data:', userData);  // ✅ Add this log for debugging
