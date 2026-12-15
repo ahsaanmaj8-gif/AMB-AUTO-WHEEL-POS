@@ -276,16 +276,16 @@ const Products = () => {
 
 
 
-  useEffect(() => {
-    //i want if email not from .env workshopname then not show button for wastage and adjust  ( workshopName	AMB Auto Wheel)
+  // useEffect(() => {
+  //   //i want if email not from .env workshopname then not show button for wastage and adjust  ( workshopName	AMB Auto Wheel)
 
-    if (process.env.REACT_APP_WORKSHOP_NAME !== localStorage.getItem('workshopName')) {
-      // Hide buttons for wastage and adjust
-      const buttons = document.querySelectorAll('.text-orange-600, .text-red-600');
-      buttons.forEach(button => button.style.display = 'none');
-    }
+  //   if (process.env.REACT_APP_WORKSHOP_NAME !== localStorage.getItem('workshopName')) {
+  //     // Hide buttons for wastage and adjust
+  //     const buttons = document.querySelectorAll('.text-orange-600, .text-red-600');
+  //     buttons.forEach(button => button.style.display = 'none');
+  //   }
 
-  }, [])
+  // }, [])
 
   const canManageStock =
     process.env.REACT_APP_WORKSHOP_NAME ===
