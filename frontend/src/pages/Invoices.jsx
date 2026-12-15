@@ -41,7 +41,7 @@ const [endDate, setEndDate] = useState('');
   // ============ FETCH INVOICES ============
   const fetchInvoices = async () => {
     try {
-      const response = await axios.get(' http://localhost:5000/api/invoices');
+      const response = await axios.get('https://amb-auto-wheel-pos.onrender.com/api/invoices');
       const sortedInvoices = response.data.invoices.sort((a, b) => {
             // Extract number from invoice number (e.g., INV-2026-00071)
             const numA = parseInt(a.invoiceNumber?.split('-')[2]) || 0;
@@ -72,7 +72,7 @@ const [endDate, setEndDate] = useState('');
     try {
       await Promise.all(
         selectedInvoices.map(id => 
-          axios.delete(` http://localhost:5000/api/invoices/${id}`)
+          axios.delete(`https://amb-auto-wheel-pos.onrender.com/api/invoices/${id}`)
         )
       );
       toast.success(`${selectedInvoices.length} invoices deleted successfully`);
@@ -88,7 +88,7 @@ const [endDate, setEndDate] = useState('');
   const deleteSingleInvoice = async (id) => {
     if (!window.confirm('Delete this invoice? This cannot be undone!')) return;
     try {
-      await axios.delete(` http://localhost:5000/api/invoices/${id}`);
+      await axios.delete(`https://amb-auto-wheel-pos.onrender.com/api/invoices/${id}`);
       toast.success('Invoice deleted successfully');
       fetchInvoices();
     } catch (error) {
@@ -112,7 +112,7 @@ const [endDate, setEndDate] = useState('');
 
     try {
       const response = await axios.delete(
-        ` http://localhost:5000/api/invoices/month/${year}/${month}`
+        `https://amb-auto-wheel-pos.onrender.com/api/invoices/month/${year}/${month}`
       );
       toast.success(`${response.data.deletedCount} invoices deleted for ${monthNames[parseInt(month) - 1]} ${year}`);
       fetchInvoices();
@@ -127,7 +127,7 @@ const [endDate, setEndDate] = useState('');
     if (!window.confirm('⚠️ Delete ALL invoices? This cannot be undone!')) return;
 
     try {
-      await axios.delete(' http://localhost:5000/api/invoices/all');
+      await axios.delete('https://amb-auto-wheel-pos.onrender.com/api/invoices/all');
       toast.success('All invoices deleted successfully');
       fetchInvoices();
     } catch (error) {
@@ -285,7 +285,7 @@ const handlePrint = async(invoice) => {
 
    let settings = {};
   try {
-    const response = await axios.get(' http://localhost:5000/api/settings');
+    const response = await axios.get('https://amb-auto-wheel-pos.onrender.com/api/settings');
     settings = response.data.settings || {};
     // console.log(response.data.settings)
   } catch (error) {
@@ -686,7 +686,7 @@ const getDateFilter = (invoiceDate) => {
 const updatePaymentMethod = async (invoiceId, paymentMethod) => {
     try {
         const response = await axios.put(
-            ` http://localhost:5000/api/invoices/${invoiceId}/payment-method`,
+            `https://amb-auto-wheel-pos.onrender.com/api/invoices/${invoiceId}/payment-method`,
             { paymentMethod }
         );
         

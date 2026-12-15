@@ -27,11 +27,11 @@ const _dirname = path.resolve();
 
 // ============ MIDDLEWARE ============
 const corsOptions = {
-    origin: " http://localhost:5000",
+    origin: "https://amb-auto-wheel-pos.onrender.com",
     credentials: true,
 };
-// app.use(cors(corsOptions));
-app.use(cors());
+app.use(cors(corsOptions));
+// app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

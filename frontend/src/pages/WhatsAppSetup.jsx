@@ -5,7 +5,7 @@ import { useAuth } from "../context/AuthContext";
 import toast from "react-hot-toast";
 import { FaWhatsapp, FaCheckCircle, FaTimesCircle, FaSignOutAlt, FaRedo } from "react-icons/fa";
 
-const API_URL = " http://localhost:5000";
+const API_URL = "https://amb-auto-wheel-pos.onrender.com";
 
 export default function WhatsAppSetup() {
   const { user, isAdmin } = useAuth();

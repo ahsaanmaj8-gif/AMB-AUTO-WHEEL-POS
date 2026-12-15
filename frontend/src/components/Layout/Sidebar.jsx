@@ -59,7 +59,7 @@ const Sidebar = () => {
 
      const fetchSettings = async () => {
   try {
-    const response = await axios.get(' http://localhost:5000/api/settings');
+    const response = await axios.get('https://amb-auto-wheel-pos.onrender.com/api/settings');
 
     // console.log('Fetched settings:', response.data);
 

@@ -35,7 +35,7 @@ const Settings = () => {
 
     const fetchSettings = async () => {
         try {
-            const response = await axios.get(' http://localhost:5000/api/settings');
+            const response = await axios.get('https://amb-auto-wheel-pos.onrender.com/api/settings');
             setSettings(response.data.settings || {});
         } catch (error) {
             toast.error('Failed to load settings');
@@ -114,7 +114,7 @@ const Settings = () => {
                 formData.append('paymentDetails[iban]', settings.paymentDetails.iban || '');
             }
 
-            const response = await axios.put(' http://localhost:5000/api/settings', formData, {
+            const response = await axios.put('https://amb-auto-wheel-pos.onrender.com/api/settings', formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data'
                 }

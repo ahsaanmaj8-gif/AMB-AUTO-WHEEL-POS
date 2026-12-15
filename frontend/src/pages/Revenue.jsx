@@ -81,7 +81,7 @@ const Revenue = () => {
             // }
 
             const response = await axios.get(
-                ' http://localhost:5000/api/revenue/summary',
+                'https://amb-auto-wheel-pos.onrender.com/api/revenue/summary',
                 { params }
             );
 
